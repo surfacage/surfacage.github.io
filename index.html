@@ -149,7 +149,7 @@ const HOME=[["Croquis", APPS+"croquis/", "palette"],
  ["Inventory Tracker", "https://github.com/surfacage/inventory-tracker", "receipt"],
  ["idea", APPS+"idea/", "book"],
  ["Library", APPS+"library/", "books"],
- ["To-do", APPS+"todo/", "todo"]].map((a,i)=>({id:'h'+i,name:a[0],url:a[1],pic:a[2],order:i+1}));
+ ["list", APPS+"todo/", "todo"]].map((a,i)=>({id:'h'+i,name:a[0],url:a[1],pic:a[2],order:i+1}));
 const store={get(k){try{return JSON.parse(localStorage.getItem('desktop95-'+k))}catch{return null}},set(k,v){try{localStorage.setItem('desktop95-'+k,JSON.stringify(v))}catch{}}};
 let icons=store.get('icons')||[],loaded=false,col=null,local=!window.claude,drag=null,dropped=false,kind='mouse',cur=null,opened=[],mt;
 const live=()=>icons.filter(i=>!i.deleted).sort((a,b)=>a.order-b.order);
@@ -253,7 +253,7 @@ draw();
 
 // Saved icons
 const fallback=()=>{if(loaded)return;loaded=true;
- const old=local&&icons.find(i=>i.id==='h8'&&i.name==='Idea Wall');if(old){old.name='idea';store.set('icons',icons)} // renamed app
+ if(local)for(const[id,was,name]of[['h8','Idea Wall','idea'],['h10','To-do','list']]){const old=icons.find(i=>i.id===id&&i.name===was);if(old){old.name=name;store.set('icons',icons)}} // renamed apps
  if(!icons.length)icons=HOME;
  else if(local){ // a browser with its own saved icons still gets apps added to HOME since then, once each
   const last=Math.max(...icons.map(i=>i.order||0)),add=HOME.slice(store.get('home')||8).filter(h=>!icons.some(i=>i.id===h.id||i.url===h.url)).map((h,n)=>({...h,order:last+n+1}));
