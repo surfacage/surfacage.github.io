@@ -149,7 +149,8 @@ const HOME=[["Croquis", APPS+"croquis/", "palette"],
  ["Inventory Tracker", "https://github.com/surfacage/inventory-tracker", "receipt"],
  ["idea", APPS+"idea/", "book"],
  ["Library", APPS+"library/", "books"],
- ["list", APPS+"todo/", "todo"]].map((a,i)=>({id:'h'+i,name:a[0],url:a[1],pic:a[2],order:i+1}));
+ ["list", APPS+"todo/", "todo"],
+ ["Thread Tracker", "https://claude.ai/artifact/VHra8ABjHeGT5Py5LTv9mv", "document"]].map((a,i)=>({id:'h'+i,name:a[0],url:a[1],pic:a[2],order:i+1}));
 const store={get(k){try{return JSON.parse(localStorage.getItem('desktop95-'+k))}catch{return null}},set(k,v){try{localStorage.setItem('desktop95-'+k,JSON.stringify(v))}catch{}}};
 let icons=store.get('icons')||[],loaded=false,col=null,local=!window.claude,drag=null,dropped=false,kind='mouse',cur=null,opened=[],mt;
 const live=()=>icons.filter(i=>!i.deleted).sort((a,b)=>a.order-b.order);
