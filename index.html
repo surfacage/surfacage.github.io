@@ -109,7 +109,7 @@ fieldset{border:0;padding:0;margin:0 0 12px}legend{padding:0;margin-bottom:4px}
 const $=i=>document.getElementById(i),desk=$('desk');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 // Pixel art: each entry is "colour x y w h" on a 16 by 16 grid
-const C={k:'#000',w:'#fff',g:'#c0c0c0',d:'#808080',b:'#000080',B:'#0000ff',c:'#00ffff',t:'#008080',y:'#ffff00',o:'#808000',r:'#ff0000',m:'#800000',M:'#ff00ff',p:'#800080',G:'#00ff00',n:'#008000'};
+const C={k:'#000',w:'#fff',g:'#c0c0c0',d:'#808080',b:'#000080',B:'#0000ff',c:'#00ffff',t:'#008080',y:'#ffff00',o:'#808000',r:'#ff0000',m:'#800000',M:'#ff00ff',p:'#800080',G:'#00ff00',n:'#008000',h:'#fff0b8',a:'#ffc226',e:'#b86a00'}; // h, a and e are the coin's warm golds
 const disc=f=>`k 5 2 6 12;k 4 3 8 10;k 3 4 10 8;k 2 5 12 6;${f} 5 3 6 10;${f} 4 4 8 8;${f} 3 5 10 6;`;
 const P={
 planet:disc('n')+'G 5 4 3 2;G 4 6 3 1;G 9 11 2 1;M 9 5 1 1;w 6 6 1 1;y 0 8 16 1;o 1 9 14 1',
@@ -119,7 +119,7 @@ ship:'r 3 3 3 3;y 6 3 3 3;B 9 3 3 3;G 3 6 3 3;M 6 6 3 3;r 9 6 3 3;k 5 3 1 6;k 8 
 book:'k 1 1 14 14;n 2 2 12 10;G 2 2 1 10;y 6 4 6 1;y 6 6 4 1;w 2 12 12 2;d 2 13 12 1',
 books:'k 1 1 5 13;r 2 2 3 11;y 2 4 3 1;y 2 10 3 1;k 5 3 5 11;n 6 4 3 9;w 6 6 3 2;k 9 2 6 12;B 10 3 4 10;c 10 5 4 1;c 10 10 4 1;k 0 13 16 3;o 1 14 14 1',
 todo:'k 1 1 14 15;p 2 2 12 13;k 5 0 6 3;y 6 1 4 1;G 3 5 1 1;G 4 6 1 1;G 5 4 1 2;c 7 5 6 1;G 3 9 1 1;G 4 10 1 1;G 5 8 1 2;c 7 9 6 1;M 3 12 3 2;c 7 13 6 1',
-bust:'k 5 0 6 1;k 4 1 1 1;w 5 1 1 1;g 6 1 1 1;w 7 1 2 1;g 9 1 1 1;w 10 1 1 1;k 11 1 1 1;k 3 2 1 6;g 4 2 1 1;w 5 2 2 1;g 7 2 1 1;G 8 2 1 2;n 9 2 1 1;G 10 2 1 1;n 11 2 1 1;k 12 2 1 4;w 4 3 1 1;g 5 3 1 1;G 6 3 1 2;n 7 3 1 1;w 9 3 3 1;G 4 4 1 1;n 5 4 1 1;w 7 4 5 1;n 4 5 1 1;g 5 5 2 1;w 7 5 2 1;k 9 5 2 1;w 11 5 1 1;w 4 6 1 1;g 5 6 1 1;d 6 6 1 1;g 7 6 1 2;w 8 6 5 1;k 13 6 1 1;g 4 7 2 1;w 6 7 1 1;w 8 7 6 1;k 14 7 1 1;k 4 8 1 2;g 5 8 1 1;w 6 8 6 1;k 12 8 2 1;d 5 9 1 1;g 6 9 1 1;w 7 9 3 1;k 10 9 3 1;k 5 10 1 1;d 6 10 1 2;g 7 10 1 2;w 8 10 4 1;k 12 10 1 1;k 2 11 4 1;w 8 11 2 1;k 10 11 4 1;k 1 12 1 1;w 2 12 2 1;g 4 12 1 1;w 5 12 2 1;d 7 12 1 1;g 8 12 1 1;w 9 12 2 1;g 11 12 1 1;w 12 12 2 1;k 14 12 1 1;k 1 13 14 1;k 3 14 1 1;g 4 14 1 1;w 5 14 6 1;d 11 14 1 1;k 12 14 1 1;k 2 15 12 1',
+coin:'k 5 0 6 1;k 3 1 2 1;h 5 1 6 1;k 11 1 2 1;k 2 2 1 1;h 3 2 2 1;a 5 2 6 1;h 11 2 2 1;k 13 2 1 1;k 1 3 1 1;h 2 3 1 1;a 3 3 10 1;e 13 3 1 1;k 14 3 1 1;k 1 4 1 1;h 2 4 1 1;a 3 4 3 1;e 6 4 4 1;a 10 4 3 1;e 13 4 1 1;k 14 4 1 1;k 0 5 1 1;h 1 5 1 1;a 2 5 3 1;e 5 5 1 1;a 6 5 4 1;h 10 5 1 1;a 11 5 3 1;e 14 5 1 1;k 15 5 1 1;k 0 6 1 1;h 1 6 1 1;a 2 6 2 1;e 4 6 1 1;a 5 6 6 1;h 11 6 1 1;a 12 6 2 1;e 14 6 1 1;k 15 6 1 1;k 0 7 1 1;h 1 7 1 1;a 2 7 2 1;e 4 7 1 1;a 5 7 6 1;h 11 7 1 1;a 12 7 2 1;e 14 7 1 1;k 15 7 1 1;k 0 8 1 1;h 1 8 1 1;a 2 8 2 1;e 4 8 1 1;a 5 8 6 1;h 11 8 1 1;a 12 8 2 1;e 14 8 1 1;k 15 8 1 1;k 0 9 1 1;h 1 9 1 1;a 2 9 2 1;e 4 9 1 1;a 5 9 6 1;h 11 9 1 1;a 12 9 2 1;e 14 9 1 1;k 15 9 1 1;k 0 10 1 1;h 1 10 1 1;a 2 10 3 1;e 5 10 1 1;a 6 10 4 1;h 10 10 1 1;a 11 10 3 1;e 14 10 1 1;k 15 10 1 1;k 1 11 1 1;h 2 11 1 1;a 3 11 3 1;h 6 11 4 1;a 10 11 3 1;e 13 11 1 1;k 14 11 1 1;k 1 12 1 1;h 2 12 1 1;a 3 12 10 1;e 13 12 1 1;k 14 12 1 1;k 2 13 1 1;e 3 13 2 1;a 5 13 6 1;e 11 13 2 1;k 13 13 1 1;k 3 14 2 1;e 5 14 6 1;k 11 14 2 1;k 5 15 6 1',
 document:'k 2 0 9 16;k 11 1 1 1;k 12 2 1 1;k 13 3 1 13;w 3 1 7 14;w 10 4 3 11;g 10 2 1 1;g 10 3 2 1;b 4 4 5 1;b 4 6 8 1;b 4 8 8 1;b 4 10 8 1;b 4 12 5 1',
 globe:disc('B')+'n 5 4 4 3;n 4 5 2 3;n 9 8 3 3;n 6 10 2 2;c 9 4 2 1',
 palette:'k 4 2 8 12;k 2 4 12 8;k 1 6 14 4;w 4 3 8 10;w 3 5 10 6;w 2 6 12 4;r 5 4 2 2;y 8 4 2 2;B 10 7 2 2;G 3 7 2 2;M 5 10 2 2;k 8 10 2 2',
@@ -152,7 +152,7 @@ const HOME=[["Croquis", APPS+"croquis/", "palette"],
  ["Library", APPS+"library/", "books"],
  ["list", APPS+"todo/", "todo"],
  ["dolls", "https://claude.ai/artifact/VHra8ABjHeGT5Py5LTv9mv", "document"],
- ["budget", "https://budget.surfacage.net/", "bust", "first"]].map((a,i)=>({id:'h'+i,name:a[0],url:a[1],pic:a[2],order:a[3]?0:i+1})); // new apps go last in this list; "first" puts the icon at the start
+ ["budget", "https://budget.surfacage.net/", "coin", "first"]].map((a,i)=>({id:'h'+i,name:a[0],url:a[1],pic:a[2],order:a[3]?0:i+1})); // new apps go last in this list; "first" puts the icon at the start
 const store={get(k){try{return JSON.parse(localStorage.getItem('desktop95-'+k))}catch{return null}},set(k,v){try{localStorage.setItem('desktop95-'+k,JSON.stringify(v))}catch{}}};
 let icons=store.get('icons')||[],loaded=false,col=null,local=!window.claude,drag=null,dropped=false,kind='mouse',cur=null,opened=[],mt;
 const live=()=>icons.filter(i=>!i.deleted).sort((a,b)=>a.order-b.order);
@@ -257,6 +257,7 @@ draw();
 // Saved icons
 const fallback=()=>{if(loaded)return;loaded=true;
  if(local)for(const[id,was,name]of[['h8','Idea Wall','idea'],['h10','To-do','list'],['h11','Thread Tracker','dolls']]){const old=icons.find(i=>i.id===id&&i.name===was);if(old){old.name=name;store.set('icons',icons)}} // renamed apps
+ if(local&&icons.some(i=>i.pic==='bust')){icons.forEach(i=>{if(i.pic==='bust')i.pic='coin'});store.set('icons',icons)} // the budget app's old picture
  if(!icons.length)icons=HOME;
  else if(local){ // a browser with its own saved icons still gets apps added to HOME since then, once each
   const last=Math.max(...icons.map(i=>i.order||0)),lead=Math.min(...icons.map(i=>i.order||0))-1,add=HOME.slice(store.get('home')||8).filter(h=>!icons.some(i=>i.id===h.id||i.url===h.url)).map((h,n)=>({...h,order:h.order?last+n+1:lead}));
