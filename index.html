@@ -152,7 +152,7 @@ const HOME=[["Croquis", APPS+"croquis/", "palette"],
  ["Library", APPS+"library/", "books"],
  ["list", APPS+"todo/", "todo"],
  ["dolls", "https://claude.ai/artifact/VHra8ABjHeGT5Py5LTv9mv", "document"],
- ["budget", "https://budget.surfacage.net/", "envelope"]].map((a,i)=>({id:'h'+i,name:a[0],url:a[1],pic:a[2],order:i+1}));
+ ["budget", "https://budget.surfacage.net/", "envelope", "first"]].map((a,i)=>({id:'h'+i,name:a[0],url:a[1],pic:a[2],order:a[3]?0:i+1})); // new apps go last in this list; "first" puts the icon at the start
 const store={get(k){try{return JSON.parse(localStorage.getItem('desktop95-'+k))}catch{return null}},set(k,v){try{localStorage.setItem('desktop95-'+k,JSON.stringify(v))}catch{}}};
 let icons=store.get('icons')||[],loaded=false,col=null,local=!window.claude,drag=null,dropped=false,kind='mouse',cur=null,opened=[],mt;
 const live=()=>icons.filter(i=>!i.deleted).sort((a,b)=>a.order-b.order);
@@ -259,7 +259,7 @@ const fallback=()=>{if(loaded)return;loaded=true;
  if(local)for(const[id,was,name]of[['h8','Idea Wall','idea'],['h10','To-do','list'],['h11','Thread Tracker','dolls']]){const old=icons.find(i=>i.id===id&&i.name===was);if(old){old.name=name;store.set('icons',icons)}} // renamed apps
  if(!icons.length)icons=HOME;
  else if(local){ // a browser with its own saved icons still gets apps added to HOME since then, once each
-  const last=Math.max(...icons.map(i=>i.order||0)),add=HOME.slice(store.get('home')||8).filter(h=>!icons.some(i=>i.id===h.id||i.url===h.url)).map((h,n)=>({...h,order:last+n+1}));
+  const last=Math.max(...icons.map(i=>i.order||0)),lead=Math.min(...icons.map(i=>i.order||0))-1,add=HOME.slice(store.get('home')||8).filter(h=>!icons.some(i=>i.id===h.id||i.url===h.url)).map((h,n)=>({...h,order:h.order?last+n+1:lead}));
   if(add.length){icons=icons.concat(add);store.set('icons',icons)}}
  if(local)store.set('home',HOME.length);draw()};
 const timer=setTimeout(fallback,10000);
